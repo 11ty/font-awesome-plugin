@@ -18,10 +18,10 @@
   "author": "Zach Leatherman <zachleatherman@gmail.com> (https://zachleat.com/)",
   "repository": {
     "type": "git",
-    "url": "git://github.com/11ty/eleventy-plugin-font-awesome.git"
+    "url": "git+https://github.com/11ty/font-awesome-plugin.git"
   },
-  "bugs": "https://github.com/11ty/eleventy-plugin-font-awesome/issues",
-  "homepage": "https://github.com/11ty/eleventy-plugin-font-awesome",
+  "bugs": "https://github.com/11ty/font-awesome-plugin/issues",
+  "homepage": "https://github.com/11ty/font-awesome-plugin",
   "license": "MIT",
   "engines": {
     "node": ">=20.19.0"
