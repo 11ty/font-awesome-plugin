@@ -1,6 +1,6 @@
 {
   "name": "@11ty/font-awesome",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "main": "plugin.js",
   "files": [
