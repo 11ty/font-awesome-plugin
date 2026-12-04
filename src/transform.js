@@ -5,30 +5,7 @@ import { findIconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { mergeAttrs, faIconToHtml } from "./icon-to-html.js";
 import PREFIXES from "./prefixes.js";
 
-const PRESERVED_CLASSES = new Set([
-	// fixed width
-	"fa-fw",
-
-	// Sizing: https://docs.fontawesome.com/web/style/size
-	// Relative sizing
-	"fa-2xs",
-	"fa-xs",
-	"fa-sm",
-	"fa-lg",
-	"fa-xl",
-	"fa-2xl",
-	// Literal sizing
-	"fa-1x",
-	"fa-2x",
-	"fa-3x",
-	"fa-4x",
-	"fa-5x",
-	"fa-6x",
-	"fa-7x",
-	"fa-8x",
-	"fa-9x",
-	"fa-10x",
-]);
+const PRESERVED_CLASSES = new Set(PREFIXES.utilityClasses);
 
 const VALID_PREFIXES = new Set(PREFIXES.prefixes);
 
@@ -83,7 +60,7 @@ function findIconMetadata(className = "") {
 			style = PREFIXES.prefixToFamilyStyleMap[cls].style;
 		}
 
-		if(!cls.startsWith("fa-")) {
+		if(!cls.startsWith("fa-") || PRESERVED_CLASSES.has(cls)) {
 			continue;
 		}
 
@@ -97,8 +74,6 @@ function findIconMetadata(className = "") {
 			if(!prefix) {
 				family = cls;
 			}
-		} else if(PRESERVED_CLASSES.has(cls)) {
-			// do nothing
 		} else if(!iconName || cls.length > iconName.length) {
 			iconName = cls;
 		}

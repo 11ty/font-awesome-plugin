@@ -153,6 +153,9 @@ test("findIconMetadata", async () => {
 	assert.deepEqual(findIconMetadata("fa-regular fa-user"), { family: "classic", iconName: "user", prefix: "far", style: "regular" });
 	assert.deepEqual(findIconMetadata("fas fa-starfighter fa-fw"), { family: "classic", iconName: "starfighter", prefix: "fas", style: "solid" });
 	assert.deepEqual(findIconMetadata("fal fa-arrow-up-right"), { family: "classic", iconName: "arrow-up-right", prefix: "fal", style: "light" });
+	assert.deepEqual(findIconMetadata("fa-solid fa-flip-horizontal fa-user"), { family: "classic", iconName: "user", prefix: "fas", style: "solid" });
+	assert.deepEqual(findIconMetadata("fa-solid fa-spin-reverse fa-gear"), { family: "classic", iconName: "gear", prefix: "fas", style: "solid" });
+	assert.deepEqual(findIconMetadata("fa-solid fa-jello fa-bell"), { family: "classic", iconName: "bell", prefix: "fas", style: "solid" });
 });
 
 test("filterAttrs", async () => {
@@ -161,6 +164,26 @@ test("filterAttrs", async () => {
 	}), {
 		class: "fa-2xl"
 	});
+	assert.deepEqual(filterAttrs({
+		class: "fa-solid fa-gear fa-spin fa-rotate-90"
+	}), {
+		class: "fa-spin fa-rotate-90"
+	});
+});
+
+test("Transform keeps animation and rotation classes", async () => {
+	let elev = new Eleventy("./test/virtual/", "./_site", {
+		config: function(eleventyConfig) {
+			eleventyConfig.addPlugin(fontAwesomePlugin, {
+				failOnError: true,
+			});
+
+			eleventyConfig.addTemplate("index.njk", `<i class="fa-solid fa-flip-horizontal fa-user fa-spin" style="--fa-animation-duration: 3s"></i>`);
+		}
+	});
+
+	let [result] = await elev.toJSON();
+	assert.equal(result.content.trim(), `<svg class="fa-flip-horizontal fa-spin" style="--fa-animation-duration: 3s" aria-hidden="true" viewBox="0 0 448 512"><use href="#fas-fa-user" xlink:href="#fas-fa-user"></use></svg>`);
 });
 
 test("Old tshirt syntax", async () => {
