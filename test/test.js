@@ -108,8 +108,42 @@ test("Shortcode with Accessible text", async () => {
 	});
 
 	let [result] = await elev.toJSON();
-	assert.equal(result.content, `<svg aria-labelledby="shortcode-a11y" role="img" viewBox="0 0 448 512"><use href="#far-fa-user" xlink:href="#far-fa-user"></use><title id="shortcode-a11y">A user</title></svg>
+	assert.equal(result.content, `<svg aria-labelledby="shortcode-a11y" role="img" viewBox="0 0 448 512"><title id="shortcode-a11y">A user</title><use href="#far-fa-user" xlink:href="#far-fa-user"></use></svg>
 <svg style="display: none;"><symbol data-prefix="far" data-icon="user" class="svg-inline--fa fa-user" role="img" viewBox="0 0 448 512" aria-hidden="true" id="far-fa-user"><path fill="currentColor" d="M144 128a80 80 0 1 1 160 0 80 80 0 1 1 -160 0zm208 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0zM48 480c0-70.7 57.3-128 128-128l96 0c70.7 0 128 57.3 128 128l0 8c0 13.3 10.7 24 24 24s24-10.7 24-24l0-8c0-97.2-78.8-176-176-176l-96 0C78.8 304 0 382.8 0 480l0 8c0 13.3 10.7 24 24 24s24-10.7 24-24l0-8z"></path></symbol></svg>`);
+});
+
+test("Shortcode escapes accessible text", async () => {
+	let elev = new Eleventy("./test/virtual/", "./_site", {
+		config: function(eleventyConfig) {
+			eleventyConfig.addPlugin(fontAwesomePlugin, {
+				transform: false,
+				shortcode: "icon",
+				generateId: () => `shortcode-a11y`,
+			});
+
+			eleventyConfig.addTemplate("index.njk", `{% icon "far:user", { "alt": "Tom & <Jerry>" } %}`);
+		}
+	});
+
+	let [result] = await elev.toJSON();
+	assert.equal(result.content.trim(), `<svg aria-labelledby="shortcode-a11y" role="img" viewBox="0 0 448 512"><title id="shortcode-a11y">Tom &amp; &lt;Jerry&gt;</title><use href="#far-fa-user" xlink:href="#far-fa-user"></use></svg>`);
+});
+
+test("Shortcode opt-out of xlink:href attributes", async () => {
+	let elev = new Eleventy("./test/virtual/", "./_site", {
+		config: function(eleventyConfig) {
+			eleventyConfig.addPlugin(fontAwesomePlugin, {
+				transform: false,
+				shortcode: "icon",
+				useXlinkHref: false,
+			});
+
+			eleventyConfig.addTemplate("index.njk", `{% icon "far:user" %}`);
+		}
+	});
+
+	let [result] = await elev.toJSON();
+	assert.equal(result.content.trim(), `<svg aria-hidden="true" viewBox="0 0 448 512"><use href="#far-fa-user"></use></svg>`);
 });
 
 test("Transform with defaultAttributes", async () => {

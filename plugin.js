@@ -1,5 +1,6 @@
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { nanoid } from "nanoid";
+import { escapeText } from "entities";
 
 import { Transform } from "./src/transform.js";
 import { mergeAttrs, attrsToHtml, faIconToHtml } from "./src/icon-to-html.js";
@@ -64,13 +65,14 @@ export default function(eleventyConfig, pluginOptions = {}) {
 				delete mergedAttributes["aria-hidden"];
 				delete mergedAttributes.alt;
 
-				contentStr = `<title id="${id}">${attrs?.alt}</title>`;
+				contentStr = `<title id="${id}">${escapeText(String(attrs.alt))}</title>`;
 			}
 
 			mergedAttributes.viewBox = viewBox;
 
 			let attrStr = attrsToHtml(mergedAttributes);
-			return `<svg${attrStr ? ` ${attrStr}` : ""}><use href="#${ref}" xlink:href="#${ref}"></use>${contentStr}</svg>`;
+			let xlinkStr = options.useXlinkHref ? ` xlink:href="#${ref}"` : "";
+			return `<svg${attrStr ? ` ${attrStr}` : ""}>${contentStr}<use href="#${ref}"${xlinkStr}></use></svg>`;
 		});
 	}
 }

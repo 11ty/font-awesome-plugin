@@ -65,6 +65,20 @@ symbol {
 }
 ```
 
+### Accessible text
+
+Icons are decorative (`aria-hidden="true"`) by default. Add text inside the element to give an icon an accessible name:
+
+```html
+<i class="fa-regular fa-user">User profile</i>
+```
+
+The text is output as an SVG `<title>` and the icon gets `role="img"`:
+
+```html
+<svg aria-labelledby="fa11-text-…" role="img" viewBox="0 0 448 512"><title id="fa11-text-…">User profile</title><use href="#far-fa-user" xlink:href="#far-fa-user"></use></svg>
+```
+
 ### Utility classes
 
 Font Awesome [styling classes](https://docs.fontawesome.com/web/style) (e.g. `fa-2x`, `fa-spin`, `fa-rotate-90`) are kept on the `<svg>`, but you’ll need to bundle the upstream CSS for this from `@fortawesome/fontawesome-svg-core/styles.css`.
@@ -132,6 +146,12 @@ The above configuration will create a `{% icon %}` shortcode than can be used in
 
 ```njk
 {% icon "fab:font-awesome" %} Font Awesome
+```
+
+Pass `alt` to give the icon accessible text (see [Accessible text](#accessible-text)):
+
+```njk
+{% icon "far:user", { alt: "User profile" } %}
 ```
 
 You’ll still need to use `{% getBundle "fontawesome" %}` as noted above to output the spritesheet.
