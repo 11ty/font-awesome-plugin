@@ -15,13 +15,20 @@
     "type": "opencollective",
     "url": "https://opencollective.com/11ty"
   },
-  "author": "Zach Leatherman <zachleatherman@gmail.com> (https://zachleat.com/)",
+  "author": "Zach Leatherman (https://zachleat.com/)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/11ty/font-awesome-plugin.git"
   },
   "bugs": "https://github.com/11ty/font-awesome-plugin/issues",
   "homepage": "https://github.com/11ty/font-awesome-plugin",
+  "keywords": [
+    "eleventy",
+    "eleventy-plugin",
+    "font-awesome",
+    "icons",
+    "svg"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=20.19.0"
