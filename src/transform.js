@@ -1,5 +1,5 @@
 import debugUtil from "debug";
-import matchHelper from "posthtml-match-helper";
+import matchSelector from "@11ty/posthtml-match-selector";
 import { findIconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 import { mergeAttrs, faIconToHtml } from "./icon-to-html.js";
@@ -120,7 +120,7 @@ function Transform(eleventyConfig, options = {}) {
 		function (context = {}) {
 			let pageUrl = context?.url;
 			return function (tree, ...args) {
-				tree.match(matchHelper(transformSelector), function (node) {
+				tree.match(matchSelector(transformSelector), function (node) {
 					if(isAnEligibleIconByClassName(node.attrs.class, options.ignoredClasses)) {
 						try {
 							let selector = classToIconSelector(node.attrs.class);

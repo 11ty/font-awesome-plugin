@@ -36,13 +36,13 @@
     "@11ty/eleventy": "^3.1.8"
   },
   "dependencies": {
+    "@11ty/posthtml-match-selector": "^1.1.0",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "debug": "^4.4.3",
     "entities": "^9.0.0",
-    "nanoid": "^6.0.2",
-    "posthtml-match-helper": "^2.0.3"
+    "nanoid": "^6.0.2"
   }
 }
